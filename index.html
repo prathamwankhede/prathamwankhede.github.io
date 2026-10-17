@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratham Wankhede</title>
+<meta name="description" content="Pratham Wankhede — Computer Science and Data Science undergrad at Rutgers (’27). LLM research, AI tooling, and retrieval systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: oklch(0.973 0.008 85);
+    --bg-hover: oklch(0.955 0.012 80);
+    --ink: oklch(0.24 0.012 60);
+    --ink-2: oklch(0.34 0.012 60);
+    --ink-3: oklch(0.38 0.012 60);
+    --ink-4: oklch(0.44 0.012 60);
+    --muted: oklch(0.50 0.012 60);
+    --accent: oklch(0.45 0.10 40);
+    --accent-strong: oklch(0.35 0.11 40);
+    --rule: oklch(0.24 0.012 60 / 0.22);
+    --mono: 'JetBrains Mono', monospace;
+    --serif: Newsreader, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-strong); }
+  ::selection { background: oklch(0.88 0.06 70); }
+  h1, h2, h3, p, ul { margin: 0; }
+
+  .page { background: var(--bg); color: var(--ink); font-family: var(--serif); min-height: 100vh; padding: 0 clamp(20px, 5vw, 72px) 64px; }
+  .mono { font-family: var(--mono); }
+  em { font-style: italic; color: var(--accent); }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow-row { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; }
+  .eyebrow-row a { letter-spacing: 0.08em; }
+
+  /* header */
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 0 20px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  nav { display: flex; gap: clamp(16px, 3vw, 34px); font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; }
+  nav a { color: var(--muted); }
+  nav a:hover, nav a.active { color: var(--ink); }
+  nav a:hover { color: var(--accent); }
+  nav a.email { color: var(--accent); }
+
+  /* views */
+  .view { display: none; }
+  .view.on { display: block; }
+
+  /* home hero */
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 5vw, 64px); padding: clamp(48px, 9vw, 110px) 0 clamp(40px, 7vw, 88px); border-bottom: 1px solid var(--rule); }
+  .hero h1 { min-width: 0; font-weight: 300; font-size: clamp(42px, 7vw, 86px); line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+  .hero-side { min-width: 0; display: flex; flex-direction: column; gap: 22px; align-self: end; max-width: 46ch; }
+  .hero-side p { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--ink-2); }
+  .hero-meta { font-family: var(--mono); font-size: 12.5px; line-height: 2; letter-spacing: 0.03em; color: var(--ink-4); }
+
+  .section { padding: clamp(40px, 6vw, 72px) 0 0; }
+  .section.lg { padding-top: clamp(56px, 8vw, 104px); }
+
+  /* project rows (home) */
+  .proj-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: clamp(12px, 3vw, 40px); padding: 28px 0; border-top: 1px solid var(--rule); color: inherit; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2,0.7,0.3,1), background 0.25s ease; }
+  .proj-row:hover { background: var(--bg-hover); color: inherit; }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 8px; }
+  .proj-row .cols { min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(12px, 3vw, 40px); }
+  .proj-row h3 { margin: 0 0 6px; font-weight: 400; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.015em; }
+  .stack { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+  .proj-row p { font-size: 16.5px; line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
+
+  /* job rows (home) */
+  .job-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(8px, 3vw, 48px); padding: 24px 0; border-top: 1px solid var(--rule); }
+  .job-row h3 { margin: 0 0 2px; font-weight: 400; font-size: clamp(21px, 2.3vw, 26px); line-height: 1.2; }
+  .org { font-size: 17px; color: var(--accent); }
+  .job-row .side { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .job-row p { font-size: 16.5px; line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
+
+  /* projects page */
+  .page-head { padding: clamp(48px, 8vw, 96px) 0 clamp(28px, 4vw, 48px); }
+  .page-head .eyebrow { padding-bottom: 18px; }
+  .page-head h1 { font-weight: 300; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.025em; max-width: 18ch; text-wrap: balance; }
+  .proj { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: clamp(12px, 3vw, 40px); padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--rule); }
+  .proj .num { padding-top: 12px; }
+  .proj .cols { min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 4vw, 56px); }
+  .proj .left { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .proj h2 { font-weight: 400; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -0.02em; }
+  .status { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .metrics { display: flex; gap: 28px; flex-wrap: wrap; padding-top: 10px; }
+  .metric-v { font-weight: 300; font-size: clamp(34px, 4vw, 46px); line-height: 1; letter-spacing: -0.02em; }
+  .metric-k { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--muted); padding-top: 6px; }
+  .proj .right { min-width: 0; display: flex; flex-direction: column; gap: 18px; max-width: 58ch; }
+  .lede { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; }
+  ul.points { padding-left: 18px; display: flex; flex-direction: column; gap: 9px; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+  .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.03em; color: oklch(0.40 0.012 60); border: 1px solid oklch(0.24 0.012 60 / 0.25); padding: 4px 9px; }
+
+  /* about */
+  .about-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 5vw, 64px); padding: clamp(48px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
+  .about-hero .eyebrow { padding-bottom: 18px; }
+  .about-hero h1 { font-weight: 300; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; max-width: 18ch; text-wrap: balance; }
+  .about-side { min-width: 0; display: flex; flex-direction: column; gap: 18px; align-self: end; max-width: 54ch; }
+  .about-side .lede { margin: 0; }
+  .about-side p.body { font-size: 16.5px; line-height: 1.6; color: var(--ink-3); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+  .btn { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.05em; padding: 12px 18px; border: 1px solid oklch(0.24 0.012 60 / 0.3); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: transparent; }
+  .btn.primary:hover { background: var(--accent); color: oklch(0.99 0 0); }
+
+  .about-sec { padding: clamp(32px, 5vw, 56px) 0 0; }
+  .about-sec > .eyebrow { padding-bottom: 20px; }
+  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(12px, 3vw, 48px); padding: 30px 0; border-top: 1px solid var(--rule); }
+  .edu h3 { margin: 0 0 4px; font-weight: 400; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; }
+  .edu .stack { padding-top: 8px; }
+  .edu p { min-width: 0; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; }
+  .job-full { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(12px, 3vw, 48px); padding: 30px 0; border-top: 1px solid var(--rule); }
+  .job-full h3 { margin: 0 0 4px; font-weight: 400; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; }
+  .job-full .stack { padding-top: 8px; }
+  .job-full ul { padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+  .skills-rule { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .skill { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px clamp(12px, 3vw, 48px); padding: 10px 0; }
+  .skill .k { min-width: 0; font-size: 19px; color: var(--accent); }
+  .skill .v { min-width: 0; font-size: 16.5px; line-height: 1.55; color: var(--ink-2); max-width: 56ch; }
+
+  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: clamp(48px, 7vw, 88px); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); }
+  footer .links { display: flex; gap: 18px; }
+
+  /* scroll reveal */
+  [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2,0.7,0.3,1), background 0.25s ease; }
+  [data-reveal].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="brand" href="#/">Pratham Wankhede</a>
+    <nav>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/projects" data-nav="projects">Projects</a>
+      <a href="#/about" data-nav="about">About &amp; Résumé</a>
+      <a class="email" href="mailto:prathamwankhede8@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <main id="view-home" class="view">
+    <section class="hero">
+      <h1><br>hi, im <em>Pratham</em>.<br></h1>
+      <div class="hero-side">
+        <p>I'm a Computer Science and Data Science undergrad at Rutgers (’27), currently researching LLM memorization and leakage. Before that I shipped internal AI tooling at Optum and trained vision models for a space-technology lab.</p>
+        <div class="hero-meta">
+          <div>Edison, NJ · Open to summer 2027 roles</div>
+          <div><a href="mailto:prathamwankhede8@gmail.com">prathamwankhede8@gmail.com</a> · <a href="https://linkedin.com/in/pratham-wankhede/">LinkedIn</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow eyebrow-row"><span>Selected Work</span><a href="#/projects">All projects →</a></div>
+      <div id="home-projects"></div>
+      <div class="rule-top"></div>
+    </section>
+
+    <section class="section lg">
+      <div class="eyebrow eyebrow-row"><span>Experience</span><a href="#/about">Full résumé →</a></div>
+      <div id="home-jobs"></div>
+      <div class="rule-top"></div>
+    </section>
+  </main>
+
+  <!-- PROJECTS -->
+  <main id="view-projects" class="view">
+    <section class="page-head">
+      <div class="eyebrow">PROJECTS · 2024 — PRESENT</div>
+      <h1>Things I've built, and <em>what moved</em> when I did.</h1>
+    </section>
+    <div id="projects-list"></div>
+    <div class="rule-top"></div>
+  </main>
+
+  <!-- ABOUT -->
+  <main id="view-about" class="view">
+    <section class="about-hero">
+      <div style="min-width:0">
+        <div class="eyebrow">About</div>
+        <h1>I go after the&nbsp;<em>problem.</em></h1>
+      </div>
+      <div class="about-side">
+        <p class="lede">A pipeline that takes too long, a retrieval step that returns the wrong paragraph, a lookup that costs a team a hundred hours a month — those are the problems I like.</p>
+        <p class="body">I'm studying Computer Science and Data Science at Rutgers, graduating 2027, and looking for summer 2027 software engineering and research roles.</p>
+        <div class="btns">
+          <a class="btn primary" href="assets/Pratham_Wankhede_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+          <a class="btn" href="mailto:prathamwankhede8@gmail.com">Email</a>
+          <a class="btn" href="https://linkedin.com/in/pratham-wankhede/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-sec">
+      <div class="eyebrow">Education</div>
+      <div class="edu">
+        <div style="min-width:0">
+          <h3>Rutgers University — New Brunswick</h3>
+          <div class="org">BS, Computer Science and Data Science</div>
+          <div class="stack">Class of 2027 · New Brunswick, NJ</div>
+        </div>
+        <p>Coursework: principles of machine learning, design and analysis of algorithms, data structures, data management, computer architecture, regression methods.</p>
+      </div>
+    </section>
+
+    <section class="about-sec">
+      <div class="eyebrow">Experience</div>
+      <div id="about-jobs"></div>
+    </section>
+
+    <section class="about-sec">
+      <div class="eyebrow">Skills</div>
+      <div class="skills-rule"></div>
+      <div id="skills"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Pratham Wankhede</span>
+    <span class="links"><a href="mailto:prathamwankhede8@gmail.com">Email ↗</a><a href="https://linkedin.com/in/pratham-wankhede/">LinkedIn ↗</a><a href="assets/Pratham_Wankhede_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var projects = [
+    { id: 'onevone', num: '01', name: '1v1dev', status: 'Competitive platform · in progress',
+      stack: 'Python · aiohttp · WebSockets · Docker',
+      short: 'A real-time 1v1 competitive coding platform. Live room state over WebSockets, sandboxed execution through Piston, and correctness-gated judging. Work in progress.',
+      lede: 'Two developers, one problem, live — and a judge that has to be fair about who actually won.',
+      points: ['Real-time session and room state over aiohttp WebSockets.', 'Untrusted submissions execute in Docker sandboxes via the Piston engine.', 'Correctness-gated judging with retry-on-failure and submission-time tiebreaking.'],
+      metrics: [{ v: 'WIP', k: 'actively building' }],
+      tags: ['Python', 'aiohttp', 'WebSockets', 'Piston', 'Docker'] },
+    { id: 'scribe', num: '02', name: 'Scribe', status: 'Retrieval-augmented generation',
+      stack: 'React · LangChain · ChromaDB · Groq',
+      short: 'A high-throughput RAG system for notes and documents. Chunked retrieval, LLaMA-4-Maverick generation, and a threaded ingest path that cut PDF processing time by 60%.',
+      lede: 'Ask your own notes a question and get an answer grounded in what you actually wrote.',
+      points: ['TikToken chunking with Sentence Transformers embeddings stored in ChromaDB.', 'Generation with LLaMA-4-Maverick through Groq, orchestrated with LangChain.', 'ThreadPoolExecutor concurrency, caching and MD5 deduplication on ingest.'],
+      metrics: [{ v: '−60%', k: 'PDF processing time' }],
+      tags: ['React', 'LangChain', 'ChromaDB', 'Sentence Transformers', 'Groq'] },
+    { id: 'paperrag', num: '03', name: 'Academic Paper RAG', status: 'Vector search',
+      stack: 'ElasticSearch · NumPy · Docker',
+      short: 'Vector search over academic literature, containerized and cached. Reached a 96% hit rate and 93% mean reciprocal rank on the evaluation set.',
+      lede: 'Finding the right paper — and the right passage in it — from a plain-language question.',
+      points: ['Vector search over academic literature backed by ElasticSearch.', 'Caching layer in front of search for fast repeat queries.', 'Fully containerized with Docker for reproducible runs.'],
+      metrics: [{ v: '96%', k: 'hit rate' }, { v: '93%', k: 'mean reciprocal rank' }],
+      tags: ['ElasticSearch', 'NumPy', 'Pandas', 'Docker'] }
+  ];
+
+  var jobs = [
+    { role: 'Software Engineering Intern', org: 'Optum — UnitedHealth Group', dates: 'Jun — Aug 2026', place: 'Eden Prairie, MN',
+      summary: 'Built LLM agents and faster data pipelines for internal teams — ~143 engineer hours of manual lookup removed per month.',
+      points: ['Designed and implemented a Python AI agent (LangChain, DeepAgents) that surfaces service ownership and asset detail on demand, removing ~143 engineer hours of manual lookup per month.', 'Cut pipeline processing time ~80% by migrating to Polars, and shipped a React interface giving teams self-serve access to internal systems.', 'Built a Docker-sandboxed agent with guarded shell access for the FinOps team — 20% faster data exploration with every execution auditable.'] },
+    { role: 'Undergraduate Researcher', org: 'Rutgers University', dates: 'Sept 2025 — Present', place: 'New Brunswick, NJ',
+      summary: 'White-box experiments on LLM leakage using locality-sensitive hashing; 16% faster analysis pipeline.',
+      points: ['Designed white-box experiments measuring LLM leakage using Locality-Sensitive Hashing.', 'Improved pipeline throughput 16% by parallelizing multi-stage analysis and moving tokenization into compiled C++ extensions, with no accuracy loss.', 'Surveyed 20+ papers to map methodologies and open gaps in leakage analysis.'] },
+    { role: 'Computer Vision Developer', org: 'Space Technology Association at Rutgers', dates: 'Sept 2024 — Jan 2026', place: 'New Brunswick, NJ',
+      summary: 'PyTorch CNN for water-level annotation, 30% more accurate than baseline.',
+      points: ['Trained a PyTorch CNN to annotate water levels, 30% more accurate than the baseline.', 'Prepared and annotated a specialized image dataset to feed the training pipeline.', 'Built frequency and amplitude analysis in OpenCV and Scikit-Learn to study liquid sloshing in one-g environments.'] }
+  ];
+
+  var skills = [
+    { k: 'Languages', v: 'Python, C++, JavaScript' },
+    { k: 'ML & data', v: 'PyTorch, LangChain, Scikit-Learn, OpenCV, Polars, Pandas, NumPy' },
+    { k: 'Systems', v: 'React, Docker, ElasticSearch, ChromaDB, WebSockets' }
+  ];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function lis(items) { return items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+
+  document.getElementById('home-projects').innerHTML = projects.map(function (p) {
+    return '<a class="proj-row" data-reveal href="#/projects">' +
+      '<div class="num">' + p.num + '</div>' +
+      '<div class="cols"><div style="min-width:0"><h3>' + esc(p.name) + '</h3><div class="stack">' + esc(p.stack) + '</div></div>' +
+      '<p>' + esc(p.short) + '</p></div></a>';
+  }).join('');
+
+  document.getElementById('home-jobs').innerHTML = jobs.map(function (j) {
+    return '<div class="job-row" data-reveal>' +
+      '<div style="min-width:0"><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div></div>' +
+      '<div class="side"><div class="stack">' + esc(j.dates) + '</div><p>' + esc(j.summary) + '</p></div></div>';
+  }).join('');
+
+  document.getElementById('projects-list').innerHTML = projects.map(function (p) {
+    return '<article class="proj" id="' + p.id + '" data-reveal>' +
+      '<div class="num">' + p.num + '</div>' +
+      '<div class="cols"><div class="left"><h2>' + esc(p.name) + '</h2><div class="status">' + esc(p.status) + '</div>' +
+      '<div class="metrics">' + p.metrics.map(function (m) {
+        return '<div><div class="metric-v">' + esc(m.v) + '</div><div class="metric-k">' + esc(m.k) + '</div></div>';
+      }).join('') + '</div></div>' +
+      '<div class="right"><p class="lede">' + esc(p.lede) + '</p><ul class="points">' + lis(p.points) + '</ul>' +
+      '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div></div></article>';
+  }).join('');
+
+  document.getElementById('about-jobs').innerHTML = jobs.map(function (j) {
+    return '<div class="job-full" data-reveal>' +
+      '<div style="min-width:0"><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div>' +
+      '<div class="stack">' + esc(j.dates) + ' · ' + esc(j.place) + '</div></div>' +
+      '<ul>' + lis(j.points) + '</ul></div>';
+  }).join('');
+
+  document.getElementById('skills').innerHTML = skills.map(function (s) {
+    return '<div class="skill"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>';
+  }).join('');
+
+  /* scroll reveal */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' }) : null;
+  function scan() {
+    document.querySelectorAll('[data-reveal]:not(.in)').forEach(function (el) {
+      if (el.offsetParent === null) return; // hidden view
+      if (reduced || !io) el.classList.add('in'); else io.observe(el);
+    });
+  }
+
+  /* hash routing */
+  function readPage() {
+    var h = (location.hash || '').replace(/^#\/?/, '').split('/')[0];
+    return h === 'projects' || h === 'about' ? h : 'home';
+  }
+  function route(scroll) {
+    var page = readPage();
+    ['home', 'projects', 'about'].forEach(function (n) {
+      document.getElementById('view-' + n).classList.toggle('on', n === page);
+    });
+    document.querySelectorAll('nav [data-nav]').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === page);
+    });
+    if (scroll) window.scrollTo(0, 0);
+    scan();
+  }
+  window.addEventListener('hashchange', function () { route(true); });
+  route(false);
+})();
+</script>
+</body>
+</html>
